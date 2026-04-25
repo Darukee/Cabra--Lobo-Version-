@@ -13,9 +13,10 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI textSteps, textBlood;
     public static string currentLevel;
     public LayerMask wallLayer;
-    public GameObject gameOver, winPanel, minus;
+    public GameObject gameOver, winPanel, minus, farmer;
     Vector3 position;
     Animator anim;
+    float ang;
 
     //Cabra related
     public static bool moveBlock; //controla se o jogador pode ou não se mover
@@ -52,9 +53,16 @@ public class GameManager : MonoBehaviour
         {
             Move();
         }
+
+        if (GrassScript2.grassTouched)
+        {
+            textSteps.text = "" + numSteps;
+            GrassScript2.grassTouched = false;
+        }
     }
     public void Reset()
     {
+        currentLevel = "Fase" + currentLevelNumber;
         SceneManager.LoadScene("Fase" + currentLevelNumber, LoadSceneMode.Single);
         moveBlock = false;
 
@@ -86,6 +94,12 @@ public class GameManager : MonoBehaviour
                 numSteps = 5;
                 bloodLustMax = 1;
                 break;
+
+            case "Fase10":
+                numSteps = 50;
+                bloodLustMax = 1;
+                break;
+
         }
     }
     void TryMove(Vector2 direction) //ações que ocorrem quando o personagem tenta se mover
@@ -94,6 +108,10 @@ public class GameManager : MonoBehaviour
         Vector2 targetPos = currentPos + direction * moveDistance;
 
         Collider2D hit = Physics2D.OverlapCircle(targetPos, checkRadius, wallLayer); //esse código checa se há paredes por perto e impede que o personagem se mova em direção a uma
+
+        ang -= 90f;
+        farmer.transform.rotation = Quaternion.Euler(0, 0, ang);
+
 
         if (hit == null) //caso não haja parede, o personagem se move
         {
@@ -160,8 +178,25 @@ public class GameManager : MonoBehaviour
                 }
             }
         }
+    }
 
-
+    void OnTriggerEnter2D(Collider2D col)
+    {
+        if (col.gameObject.tag.Equals("DeathByFrog"))
+        {
+            GameOver();
+            moveBlock = true;
+        }
+        if (col.gameObject.tag.Equals("DeathByHorse"))
+        {
+            GameOver();
+            moveBlock = true;
+        }
+        if (col.gameObject.tag.Equals("DeathByFarmer"))
+        {
+            GameOver();
+            moveBlock = true;
+        }
     }
 
 }

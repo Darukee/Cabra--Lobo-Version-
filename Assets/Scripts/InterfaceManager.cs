@@ -8,7 +8,7 @@ public class InterfaceManager : MonoBehaviour
     private void Start()
     {
         {
-            GameManager.currentLevelNumber = 1;
+            //GameManager.currentLevelNumber = 1;
         }
     }
     public void Fase1()

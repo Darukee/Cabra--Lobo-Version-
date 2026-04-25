@@ -11,6 +11,9 @@ TagManager:
   - HitboxDown
   - Animal
   - Lobo
+  - DeathByFrog
+  - DeathByHorse
+  - DeathByFarmer
   layers:
   - Default
   - TransparentFX
