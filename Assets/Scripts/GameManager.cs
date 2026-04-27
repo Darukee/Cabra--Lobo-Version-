@@ -9,7 +9,7 @@ using static UnityEditor.ShaderData;
 public class GameManager : MonoBehaviour
 {
     //Game related
-    public static int bloodLust, numSteps, bloodLustMax, currentLevelNumber;
+    public static int bloodLust, numSteps, bloodLustMax, currentLevelNumber, farmerSprite;
     public TextMeshProUGUI textSteps, textBlood;
     public static string currentLevel;
     public LayerMask wallLayer;
@@ -17,6 +17,7 @@ public class GameManager : MonoBehaviour
     Vector3 position;
     Animator anim;
     float ang;
+    //public Sprite farmerUp, farmerDown, farmerLeft, farmerRight;
 
     //Cabra related
     public static bool moveBlock; //controla se o jogador pode ou não se mover
@@ -58,6 +59,12 @@ public class GameManager : MonoBehaviour
         {
             textSteps.text = "" + numSteps;
             GrassScript2.grassTouched = false;
+        }
+
+        if (CheckCollision.moveFarmer)
+        {
+            FarmerAction();
+            CheckCollision.moveFarmer = false;
         }
     }
     public void Reset()
@@ -109,9 +116,7 @@ public class GameManager : MonoBehaviour
 
         Collider2D hit = Physics2D.OverlapCircle(targetPos, checkRadius, wallLayer); //esse código checa se há paredes por perto e impede que o personagem se mova em direção a uma
 
-        ang -= 90f;
-        farmer.transform.rotation = Quaternion.Euler(0, 0, ang);
-
+        FarmerAction();
 
         if (hit == null) //caso não haja parede, o personagem se move
         {
@@ -164,6 +169,14 @@ public class GameManager : MonoBehaviour
         textBlood.text = bloodLust + "/" + bloodLustMax;
     }
 
+    void FarmerAction()
+    {
+        ang -= 90f;
+        farmer.transform.rotation = Quaternion.Euler(0, 0, ang);
+        farmerSprite++;
+        //FarmerDirection();
+    }
+
     void WinVerifier()
     {
         if (bloodLust != bloodLustMax)
@@ -179,6 +192,32 @@ public class GameManager : MonoBehaviour
             }
         }
     }
+
+    /* void FarmerDirection()
+    {
+        if (farmerSprite == 0)
+        {
+            farmer.GetComponent<SpriteRenderer>().sprite = farmerUp;
+        }
+        else if (farmerSprite == 1)
+        {
+            farmer.GetComponent<SpriteRenderer>().sprite = farmerRight;
+        }
+        else if (farmerSprite == 2)
+        {
+            farmer.GetComponent<SpriteRenderer>().sprite = farmerDown;
+        }
+        else if (farmerSprite == 3)
+        {
+            farmer.GetComponent<SpriteRenderer>().sprite = farmerLeft;
+        }
+        else if (farmerSprite > 5)
+        {
+            farmerSprite = 0;
+            farmer.GetComponent<SpriteRenderer>().sprite = farmerUp;
+        }
+    }
+    */
 
     void OnTriggerEnter2D(Collider2D col)
     {
