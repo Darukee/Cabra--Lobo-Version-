@@ -679,6 +679,11 @@ MonoBehaviour:
   winPanel: {fileID: 0}
   minus: {fileID: 0}
   farmer: {fileID: 0}
+  fazendeiro: {fileID: 0}
+  farmerUp: {fileID: 0}
+  farmerDown: {fileID: 0}
+  farmerLeft: {fileID: 0}
+  farmerRight: {fileID: 0}
   audioSource: {fileID: 0}
   steps: {fileID: 0}
   error: {fileID: 0}
@@ -1233,7 +1238,7 @@ GameObject:
   - component: {fileID: 253258909}
   - component: {fileID: 253258908}
   m_Layer: 0
-  m_Name: Fazendeiro (1)
+  m_Name: Farmer
   m_TagString: Wall
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2232,7 +2237,6 @@ GameObject:
   - component: {fileID: 474710915}
   - component: {fileID: 474710916}
   - component: {fileID: 474710917}
-  - component: {fileID: 474710918}
   m_Layer: 0
   m_Name: Fazendeiro
   m_TagString: Wall
@@ -2298,7 +2302,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: 7ae3da680208b5f42ac38022cf1a8e23, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 22e02bc17e946024e8ab88121efb8cd5, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2344,33 +2348,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0.06739932}
   m_Size: {x: 1, y: 1.0500642}
   m_Direction: 0
---- !u!50 &474710918
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 474710914}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
 --- !u!1 &511584023
 GameObject:
   m_ObjectHideFlags: 0
@@ -5264,7 +5241,12 @@ MonoBehaviour:
   gameOver: {fileID: 1254991755}
   winPanel: {fileID: 825315312}
   minus: {fileID: 840531197137518658, guid: c6d0ee8a0f53b6f4c993896717d67525, type: 3}
-  farmer: {fileID: 474710914}
+  farmer: {fileID: 253258906}
+  fazendeiro: {fileID: 474710914}
+  farmerUp: {fileID: 21300000, guid: 22e02bc17e946024e8ab88121efb8cd5, type: 3}
+  farmerDown: {fileID: 21300000, guid: 7ae3da680208b5f42ac38022cf1a8e23, type: 3}
+  farmerLeft: {fileID: 21300000, guid: 88c130711f1552541becb3571d5e9486, type: 3}
+  farmerRight: {fileID: 21300000, guid: 9c5818cc38a71514ab2bcf3b3d32eb2b, type: 3}
   audioSource: {fileID: 1821565963}
   steps: {fileID: 8300000, guid: 96143a445c0130e45b18ab140e454967, type: 3}
   error: {fileID: 8300000, guid: 43646d39af878e04ba6a40de8ebe3377, type: 3}
@@ -6953,7 +6935,7 @@ Transform:
   m_GameObject: {fileID: 1802248770}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 38.1, y: 12, z: 0}
+  m_LocalPosition: {x: 51.3, y: 12, z: 0}
   m_LocalScale: {x: 1.1, y: 1.4, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

@@ -13,11 +13,11 @@ public class GameManager : MonoBehaviour
     public TextMeshProUGUI textSteps, textBlood;
     public static string currentLevel;
     public LayerMask wallLayer;
-    public GameObject gameOver, winPanel, minus, farmer;
+    public GameObject gameOver, winPanel, minus, farmer, fazendeiro;
     Vector3 position;
     Animator anim;
     float ang;
-    //public Sprite farmerUp, farmerDown, farmerLeft, farmerRight;
+    public Sprite farmerUp, farmerDown, farmerLeft, farmerRight;
 
     //Cabra related
     public static bool moveBlock; //controla se o jogador pode ou não se mover
@@ -174,7 +174,7 @@ public class GameManager : MonoBehaviour
         ang -= 90f;
         farmer.transform.rotation = Quaternion.Euler(0, 0, ang);
         farmerSprite++;
-        //FarmerDirection();
+        FarmerDirection();
     }
 
     void WinVerifier()
@@ -193,31 +193,30 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    /* void FarmerDirection()
+    void FarmerDirection()
     {
         if (farmerSprite == 0)
         {
-            farmer.GetComponent<SpriteRenderer>().sprite = farmerUp;
+            fazendeiro.GetComponent<SpriteRenderer>().sprite = farmerUp;
         }
         else if (farmerSprite == 1)
         {
-            farmer.GetComponent<SpriteRenderer>().sprite = farmerRight;
+            fazendeiro.GetComponent<SpriteRenderer>().sprite = farmerLeft;
         }
         else if (farmerSprite == 2)
         {
-            farmer.GetComponent<SpriteRenderer>().sprite = farmerDown;
+            fazendeiro.GetComponent<SpriteRenderer>().sprite = farmerDown;
         }
         else if (farmerSprite == 3)
         {
-            farmer.GetComponent<SpriteRenderer>().sprite = farmerLeft;
+            fazendeiro.GetComponent<SpriteRenderer>().sprite = farmerRight;
         }
-        else if (farmerSprite > 5)
+        else if (farmerSprite >= 4)
         {
             farmerSprite = 0;
-            farmer.GetComponent<SpriteRenderer>().sprite = farmerUp;
+            fazendeiro.GetComponent<SpriteRenderer>().sprite = farmerUp;
         }
     }
-    */
 
     void OnTriggerEnter2D(Collider2D col)
     {
