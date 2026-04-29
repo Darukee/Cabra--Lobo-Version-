@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     [Header("AudioSource")]
     [SerializeField] AudioSource audioSource;
     [Header("AudioClip")]
-    [SerializeField] AudioClip steps, error;
+    [SerializeField] AudioClip steps, error, s_frog, s_horse, s_wolf, s_gameOver, s_grass;
 
     void Start()
     {
@@ -57,6 +57,8 @@ public class GameManager : MonoBehaviour
 
         if (GrassScript2.grassTouched)
         {
+            audioSource.clip = s_grass;
+            audioSource.Play();
             textSteps.text = "" + numSteps;
             GrassScript2.grassTouched = false;
         }
@@ -74,6 +76,7 @@ public class GameManager : MonoBehaviour
         moveBlock = false;
 
     }
+
     public void GameOver() //todos os tipos de game over diferentes que o jogador pode conseguir, possivelmente virá a ser um switch case
     {
         gameOver.SetActive(true);
@@ -96,10 +99,37 @@ public class GameManager : MonoBehaviour
                 numSteps = 8;
                 bloodLustMax = 1;
                 break;
-
             case "Fase2":
                 numSteps = 5;
                 bloodLustMax = 1;
+                break;
+            case "Fase3":
+                numSteps = 16;
+                bloodLustMax = 1;
+                farmerSprite = 3;
+                break;
+            case "Fase4":
+                numSteps = 50;
+                bloodLustMax = 1;
+                break;
+            case "Fase5":
+                numSteps = 15;
+                bloodLustMax = 1;
+                farmerSprite = 3;
+                break;
+            case "Fase6":
+                numSteps = 50;
+                bloodLustMax = 1;
+                break;
+            case "Fase7":
+                numSteps = 19;
+                bloodLustMax = 2;
+                farmerSprite = 3;
+                break;
+            case "Fase8":
+                numSteps = 20;
+                bloodLustMax = 3;
+                farmerSprite = 3;
                 break;
 
             case "Fase10":
@@ -138,6 +168,8 @@ public class GameManager : MonoBehaviour
         {
             numSteps = 0;
             textSteps.text = "" + numSteps;
+            audioSource.clip = s_gameOver;
+            audioSource.Play();
             GameOver();
             moveBlock = true;
         }
@@ -184,7 +216,9 @@ public class GameManager : MonoBehaviour
             if (AnimalScript.deadAnimal)
             {
                 bloodLust++;
-                AnimalScript.deadAnimal = true;
+                audioSource.clip = s_wolf;
+                audioSource.Play();
+                AnimalScript.deadAnimal = false;
                 if (bloodLust == bloodLustMax)
                 {
                     Win();
@@ -222,16 +256,22 @@ public class GameManager : MonoBehaviour
     {
         if (col.gameObject.tag.Equals("DeathByFrog"))
         {
+            audioSource.clip = s_frog;
+            audioSource.Play();
             GameOver();
             moveBlock = true;
         }
         if (col.gameObject.tag.Equals("DeathByHorse"))
         {
+            audioSource.clip = s_horse;
+            audioSource.Play();
             GameOver();
             moveBlock = true;
         }
         if (col.gameObject.tag.Equals("DeathByFarmer"))
         {
+            audioSource.clip = s_gameOver;
+            audioSource.Play();
             GameOver();
             moveBlock = true;
         }

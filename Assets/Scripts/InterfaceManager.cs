@@ -51,11 +51,6 @@ public class InterfaceManager : MonoBehaviour
         GameManager.currentLevelNumber = 8;
         Fase();
     }
-    public void Fase9()
-    {
-        GameManager.currentLevelNumber = 9;
-        Fase();
-    }
     public void Fase10()
     {
         GameManager.currentLevelNumber = 10;
