@@ -21,6 +21,7 @@ public class GrassScript2 : MonoBehaviour
             Debug.Log("Encostou no Lobo!");
             GameManager.numSteps--;
             grassTouched = true;
+            GameManager.allowMinusOne = true;
 
         }
     }

@@ -14,10 +14,12 @@ public class GameManager : MonoBehaviour
     public static string currentLevel;
     public LayerMask wallLayer;
     public GameObject gameOver, winPanel, minus, farmer, fazendeiro;
-    Vector3 position;
+    Vector3 position, position2;
     Animator anim;
     float ang;
-    public Sprite farmerUp, farmerDown, farmerLeft, farmerRight;
+    public Sprite farmerUp, farmerDown, farmerLeft, farmerRight, gameOver_horse, gameOver_frog, gameOver_steps, gameOver_farmer, minus2, minus1, plus1;
+    public SpriteRenderer loboRender, minusRender;
+    public static bool allowMinusOne;
 
     //Cabra related
     public static bool moveBlock; //controla se o jogador pode ou não se mover
@@ -27,7 +29,7 @@ public class GameManager : MonoBehaviour
     [Header("AudioSource")]
     [SerializeField] AudioSource audioSource;
     [Header("AudioClip")]
-    [SerializeField] AudioClip steps, error, s_frog, s_horse, s_wolf, s_gameOver, s_grass;
+    [SerializeField] AudioClip steps, error, s_frog, s_horse, s_wolf, s_gameOver, s_grass, win;
 
     void Start()
     {
@@ -38,10 +40,28 @@ public class GameManager : MonoBehaviour
         gameOver.SetActive(false);
         winPanel.SetActive(false);
         position = new Vector3(13f, 7.3f);
+        position2 = new Vector3(7.2f, 7.3f);
         anim = minus.GetComponent<Animator>();
     }
     void Update()
     {
+        if (GrassScript2.grassTouched)
+        {
+            MinusTwo();
+            audioSource.clip = s_grass;
+            audioSource.Play();
+            textSteps.text = "" + numSteps;
+            GrassScript2.grassTouched = false;
+
+            if (numSteps <= 0)
+            {
+                numSteps = 0;
+                textSteps.text = "" + numSteps;
+                audioSource.clip = s_gameOver;
+                audioSource.Play();
+            }
+        }
+
         if (Input.GetKeyDown(KeyCode.R) && !moveBlock)
         {
             Reset();
@@ -55,13 +75,6 @@ public class GameManager : MonoBehaviour
             Move();
         }
 
-        if (GrassScript2.grassTouched)
-        {
-            audioSource.clip = s_grass;
-            audioSource.Play();
-            textSteps.text = "" + numSteps;
-            GrassScript2.grassTouched = false;
-        }
 
         if (CheckCollision.moveFarmer)
         {
@@ -100,8 +113,9 @@ public class GameManager : MonoBehaviour
                 bloodLustMax = 1;
                 break;
             case "Fase2":
-                numSteps = 5;
+                numSteps = 15;
                 bloodLustMax = 1;
+                farmerSprite = 3;
                 break;
             case "Fase3":
                 numSteps = 16;
@@ -109,8 +123,9 @@ public class GameManager : MonoBehaviour
                 farmerSprite = 3;
                 break;
             case "Fase4":
-                numSteps = 50;
+                numSteps = 15;
                 bloodLustMax = 1;
+                farmerSprite = 1;
                 break;
             case "Fase5":
                 numSteps = 15;
@@ -118,8 +133,9 @@ public class GameManager : MonoBehaviour
                 farmerSprite = 3;
                 break;
             case "Fase6":
-                numSteps = 50;
+                numSteps = 12;
                 bloodLustMax = 1;
+                farmerSprite = 3;
                 break;
             case "Fase7":
                 numSteps = 19;
@@ -127,7 +143,7 @@ public class GameManager : MonoBehaviour
                 farmerSprite = 3;
                 break;
             case "Fase8":
-                numSteps = 20;
+                numSteps = 16;
                 bloodLustMax = 3;
                 farmerSprite = 3;
                 break;
@@ -170,6 +186,7 @@ public class GameManager : MonoBehaviour
             textSteps.text = "" + numSteps;
             audioSource.clip = s_gameOver;
             audioSource.Play();
+            gameOver.GetComponent<Image>().sprite = gameOver_steps;
             GameOver();
             moveBlock = true;
         }
@@ -181,8 +198,28 @@ public class GameManager : MonoBehaviour
     }
     void MinusOne() //código longe de otimzado: instancias permanecem na cena
     {
+        if (!allowMinusOne)
+        {
+            minusRender.sprite = minus1;
+            Instantiate(minus, position, transform.rotation);
+            anim.SetTrigger("Play");
+        }
+            
+    }
+
+    void PlusOne() //código longe de otimzado: instancias permanecem na cena
+    {
+            minusRender.sprite = plus1;
+            Instantiate(minus, position2, transform.rotation);
+            anim.SetTrigger("Play");
+
+    }
+    void MinusTwo()
+    {
+        minusRender.sprite = minus2;
         Instantiate(minus, position, transform.rotation);
         anim.SetTrigger("Play");
+        allowMinusOne = true;
     }
     void Move()
     {
@@ -191,9 +228,16 @@ public class GameManager : MonoBehaviour
         else if (Input.GetKeyDown(KeyCode.DownArrow))
             TryMove(Vector2.down);
         else if (Input.GetKeyDown(KeyCode.LeftArrow))
+        {
             TryMove(Vector2.left);
+            loboRender.flipX = true;
+        }
+            
         else if (Input.GetKeyDown(KeyCode.RightArrow))
+        {
             TryMove(Vector2.right);
+                loboRender.flipX = false;
+        }
     }
 
     void Interface()
@@ -216,12 +260,23 @@ public class GameManager : MonoBehaviour
             if (AnimalScript.deadAnimal)
             {
                 bloodLust++;
-                audioSource.clip = s_wolf;
-                audioSource.Play();
+                PlusOne();
                 AnimalScript.deadAnimal = false;
+
                 if (bloodLust == bloodLustMax)
                 {
+                    audioSource.clip = win;
+                    audioSource.Play();
                     Win();
+                }
+                else
+                {
+                    if (!moveBlock)
+                        {
+                        audioSource.clip = s_wolf;
+                        audioSource.Play();
+                    }
+
                 }
             }
         }
@@ -252,28 +307,35 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    void OnTrigger()
+    {
+        GameOver();
+        moveBlock = true;
+    }
+
     void OnTriggerEnter2D(Collider2D col)
     {
         if (col.gameObject.tag.Equals("DeathByFrog"))
         {
             audioSource.clip = s_frog;
+            gameOver.GetComponent<Image>().sprite = gameOver_frog;
             audioSource.Play();
-            GameOver();
-            moveBlock = true;
+            OnTrigger();
+            
         }
         if (col.gameObject.tag.Equals("DeathByHorse"))
         {
             audioSource.clip = s_horse;
+            gameOver.GetComponent<Image>().sprite = gameOver_horse;
             audioSource.Play();
-            GameOver();
-            moveBlock = true;
+            OnTrigger();
         }
         if (col.gameObject.tag.Equals("DeathByFarmer"))
         {
+            gameOver.GetComponent<Image>().sprite = gameOver_farmer;
             audioSource.clip = s_gameOver;
             audioSource.Play();
-            GameOver();
-            moveBlock = true;
+            OnTrigger();
         }
     }
 

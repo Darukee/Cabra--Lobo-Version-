@@ -22,17 +22,8 @@ public class AnimalScript : MonoBehaviour
         if (col.gameObject.tag.Equals("Lobo"))
         {
             deadAnimal = true;
-            Death();
+            Destroy(gameObject);
         }
     }
 
-    public void Death() //dependendo do tipo de animal, podem rolar coisas diferentes
-    {
-        switch (gameObject.name)
-        {
-            case "Triangle":
-                Destroy(gameObject);
-                break;
-        }
-    }
 }
