@@ -1618,6 +1618,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 21300000, guid: d39c0f5072c82994f93e687595ea54ee, type: 3}
     - target: {fileID: 9133934795490959138, guid: 63a1676281254064ba09e402b2244c3b, type: 3}
+      propertyPath: Return
+      value: 
+      objectReference: {fileID: 197714512}
+    - target: {fileID: 9133934795490959138, guid: 63a1676281254064ba09e402b2244c3b, type: 3}
       propertyPath: farmer
       value: 
       objectReference: {fileID: 1442325176}
@@ -4241,6 +4245,7 @@ MonoBehaviour:
   plus1: {fileID: 0}
   loboRender: {fileID: 0}
   minusRender: {fileID: 0}
+  Return: {fileID: 0}
   audioSource: {fileID: 0}
   steps: {fileID: 0}
   error: {fileID: 0}
@@ -7165,7 +7170,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 2
+  m_SortingOrder: 7
   m_Sprite: {fileID: 21300000, guid: edb9de3773e6dd840907dc02b1a4ea96, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
@@ -9263,6 +9268,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 707898614}
     m_Modifications:
+    - target: {fileID: 231736928668498539, guid: 6b2186202aa77a745abe8eb669da8626, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -18
+      objectReference: {fileID: 0}
     - target: {fileID: 3197684518719650095, guid: 6b2186202aa77a745abe8eb669da8626, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -9347,6 +9356,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: winPanel
       objectReference: {fileID: 0}
+    - target: {fileID: 3376776750044659031, guid: 6b2186202aa77a745abe8eb669da8626, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5475174734799566776, guid: 6b2186202aa77a745abe8eb669da8626, type: 3}
       propertyPath: m_Type
       value: 0
@@ -9368,7 +9381,8 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 944740949}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 3460354906893355738, guid: 6b2186202aa77a745abe8eb669da8626, type: 3}
     m_AddedGameObjects:
     - targetCorrespondingSourceObject: {fileID: 3197684518719650095, guid: 6b2186202aa77a745abe8eb669da8626, type: 3}
       insertIndex: 0
@@ -9641,6 +9655,10 @@ PrefabInstance:
     - target: {fileID: 703794979581823317, guid: f940d5d01249d7f4fa0d10440bad3bf8, type: 3}
       propertyPath: m_Name
       value: GameOver
+      objectReference: {fileID: 0}
+    - target: {fileID: 703794979581823317, guid: f940d5d01249d7f4fa0d10440bad3bf8, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1575810057472348808, guid: f940d5d01249d7f4fa0d10440bad3bf8, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target

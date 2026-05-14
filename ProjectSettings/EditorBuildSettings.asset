@@ -44,10 +44,22 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Fases/Fase8.unity
     guid: a8413e818ade676478cbc7ec2e4f7e29
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/Fases/Fase9.unity
     guid: a217c3a196c73e3438753b5a17f61ae4
   - enabled: 1
     path: Assets/Scenes/Fases/Fase10.unity
     guid: 5442f42d26a0ae4448edae5d6fdd73b9
+  - enabled: 1
+    path: Assets/Scenes/Cutscene1.unity
+    guid: ea9671e126e73a043b5aa9c2787b749e
+  - enabled: 1
+    path: Assets/Scenes/Cutscene2.unity
+    guid: 8ea2c24f3f63dd94db4b19104410b60a
+  - enabled: 1
+    path: Assets/Scenes/Cutscene3.unity
+    guid: 9abe9f92625ae3d4880215635c2fe652
+  - enabled: 1
+    path: Assets/Scenes/Cutscene4.unity
+    guid: af094c6cfc25f61429fb7f3b3464965b
   m_configObjects: {}

@@ -639,6 +639,34 @@ MonoBehaviour:
   wallLayer:
     serializedVersion: 2
     m_Bits: 0
+  gameOver: {fileID: 0}
+  winPanel: {fileID: 0}
+  minus: {fileID: 0}
+  farmer: {fileID: 0}
+  fazendeiro: {fileID: 0}
+  farmerUp: {fileID: 0}
+  farmerDown: {fileID: 0}
+  farmerLeft: {fileID: 0}
+  farmerRight: {fileID: 0}
+  gameOver_horse: {fileID: 0}
+  gameOver_frog: {fileID: 0}
+  gameOver_steps: {fileID: 0}
+  gameOver_farmer: {fileID: 0}
+  minus2: {fileID: 0}
+  minus1: {fileID: 0}
+  plus1: {fileID: 0}
+  loboRender: {fileID: 0}
+  minusRender: {fileID: 0}
+  Return: {fileID: 0}
+  audioSource: {fileID: 0}
+  steps: {fileID: 0}
+  error: {fileID: 0}
+  s_frog: {fileID: 0}
+  s_horse: {fileID: 0}
+  s_wolf: {fileID: 0}
+  s_gameOver: {fileID: 0}
+  s_grass: {fileID: 0}
+  win: {fileID: 0}
 --- !u!114 &590947088
 MonoBehaviour:
   m_ObjectHideFlags: 0

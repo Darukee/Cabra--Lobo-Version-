@@ -20,6 +20,7 @@ public class GameManager : MonoBehaviour
     public Sprite farmerUp, farmerDown, farmerLeft, farmerRight, gameOver_horse, gameOver_frog, gameOver_steps, gameOver_farmer, minus2, minus1, plus1;
     public SpriteRenderer loboRender, minusRender;
     public static bool allowMinusOne;
+    public Button Return;
 
     //Cabra related
     public static bool moveBlock; //controla se o jogador pode ou não se mover
@@ -39,6 +40,7 @@ public class GameManager : MonoBehaviour
         textSteps.text = "" + numSteps;
         gameOver.SetActive(false);
         winPanel.SetActive(false);
+        Return.interactable = true;
         position = new Vector3(13f, 7.3f);
         position2 = new Vector3(7.2f, 7.3f);
         anim = minus.GetComponent<Animator>();
@@ -101,6 +103,45 @@ public class GameManager : MonoBehaviour
         {
             moveBlock = true;
             winPanel.SetActive(true);
+            Return.interactable = false;
+
+            if (currentLevelNumber == 1)
+            {
+                Unlocker.house2 = 0;
+                Debug.Log("if funcionando");
+                //PlayerPrefs.SetInt("house2", Unlocker.house2);
+            }
+            if (currentLevelNumber == 2)
+            {
+                Unlocker.house3 = 0;
+                //PlayerPrefs.SetInt("house3", Unlocker.house3);
+            }
+            if (currentLevelNumber == 3)
+            {
+                Unlocker.house4 = 0;
+                //PlayerPrefs.SetInt("house4", Unlocker.house4);
+            }
+            if (currentLevelNumber == 4)
+            {
+                Unlocker.house5 = 0;
+                //PlayerPrefs.SetInt("house5", Unlocker.house5);
+            }
+            if (currentLevelNumber == 5)
+            {
+                Unlocker.house6 = 0;
+                //PlayerPrefs.SetInt("house6", Unlocker.house6);
+            }
+            if (currentLevelNumber == 6)
+            {
+                Unlocker.house7 = 0;
+                //PlayerPrefs.SetInt("house7", Unlocker.house7);
+            }
+            if (currentLevelNumber == 7)
+            {
+                Unlocker.house8 = 0;
+                //PlayerPrefs.SetInt("house8", Unlocker.house8);
+            }
+
         }
     }
 

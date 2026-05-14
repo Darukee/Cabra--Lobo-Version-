@@ -74,4 +74,51 @@ public class InterfaceManager : MonoBehaviour
         GameManager.currentLevelNumber++;
         Fase();
     }
+
+    public void Tutorial()
+    {
+        SceneManager.LoadScene("Tutorial", LoadSceneMode.Single);
+    }
+    public void Credits()
+    {
+        SceneManager.LoadScene("Credits", LoadSceneMode.Single);
+    }
+    public void Cutscene1()
+    {
+        SceneManager.LoadScene("Cutscene1", LoadSceneMode.Single);
+    }
+
+    public void Cutscene2()
+    {
+        SceneManager.LoadScene("Cutscene2", LoadSceneMode.Single);
+    }
+    public void Cutscene3()
+    {
+        SceneManager.LoadScene("Cutscene3", LoadSceneMode.Single);
+    }
+    public void Cutscene4()
+    {
+        SceneManager.LoadScene("Cutscene4", LoadSceneMode.Single);
+    }
+    public void ResetSettings()
+    {
+        Unlocker.house2 = 1;
+        Unlocker.house3 = 1;
+        Unlocker.house4 = 1;
+        Unlocker.house5 = 1;
+        Unlocker.house6 = 1;
+        Unlocker.house7 = 1;
+        Unlocker.house8 = 1;
+    }
+
+    public void SetSettings()
+    {
+        Unlocker.house2 = 0;
+        Unlocker.house3 = 0;
+        Unlocker.house4 = 0;
+        Unlocker.house5 = 0;
+        Unlocker.house6 = 0;
+        Unlocker.house7 = 0;
+        Unlocker.house8 = 0;
+    }
 }
