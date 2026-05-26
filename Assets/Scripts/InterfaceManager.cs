@@ -2,9 +2,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 public class InterfaceManager : MonoBehaviour
 {
+    public Sprite scene1, scene2, scene3, scene4;
+    public GameObject Panel;
+    int whichScene;
     private void Start()
     {
         {
@@ -86,6 +90,7 @@ public class InterfaceManager : MonoBehaviour
     public void Cutscene1()
     {
         SceneManager.LoadScene("Cutscene1", LoadSceneMode.Single);
+        whichScene = 1;
     }
 
     public void Cutscene2()
@@ -120,5 +125,29 @@ public class InterfaceManager : MonoBehaviour
         Unlocker.house6 = 0;
         Unlocker.house7 = 0;
         Unlocker.house8 = 0;
+    }
+
+    public void Special()
+    {
+        if (whichScene == 0)
+        {
+            whichScene = 1;
+            Panel.GetComponent<Image>().sprite = scene2;
+        }
+        else if (whichScene == 1)
+        {
+            whichScene = 2;
+            Panel.GetComponent<Image>().sprite = scene3;
+        }
+        else if (whichScene == 2)
+        {
+            whichScene = 3;
+            Panel.GetComponent<Image>().sprite = scene4;
+        }
+        else if (whichScene == 3)
+        {
+            whichScene = 0;
+            Fase1();
+        }
     }
 }

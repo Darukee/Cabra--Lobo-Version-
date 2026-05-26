@@ -6423,9 +6423,9 @@ GameObject:
   - component: {fileID: 1386513408}
   - component: {fileID: 1386513407}
   - component: {fileID: 1386513406}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Fazendeiro
-  m_TagString: Wall
+  m_TagString: DeathByFarmer
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -7168,7 +7168,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -5
-  m_Sprite: {fileID: 21300000, guid: b640254ce9bd0314eba76bd374ae71c4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: b97e1a1fe00e9f545827ba35719af305, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7191,7 +7191,7 @@ GameObject:
   - component: {fileID: 1492532932}
   - component: {fileID: 1492532931}
   - component: {fileID: 1492532930}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Farmer
   m_TagString: Wall
   m_Icon: {fileID: 0}
