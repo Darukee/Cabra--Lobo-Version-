@@ -7,13 +7,15 @@ using UnityEngine.UI;
 public class InterfaceManager : MonoBehaviour
 {
     public Sprite scene1, scene2, scene3, scene4;
-    public GameObject Panel;
+    public GameObject Panel, creditsPanel;
     int whichScene;
+    public Button Play, CreditsB, GetOut;
     private void Start()
     {
-        {
-            //GameManager.currentLevelNumber = 1;
-        }
+        creditsPanel.SetActive(false);
+        Play.interactable = true;
+        CreditsB.interactable = true;
+        GetOut.interactable = true;
     }
     public void Fase1()
     {
@@ -62,10 +64,12 @@ public class InterfaceManager : MonoBehaviour
     }
     public void Select()
     {
+        GameManager.currentLevelNumber = -1;
         SceneManager.LoadScene("SelectFase", LoadSceneMode.Single);
     }
     public void Return()
     {
+        GameManager.currentLevelNumber = 0;
         SceneManager.LoadScene("TitleScreen", LoadSceneMode.Single);
     }
     public void Fase()
@@ -85,8 +89,21 @@ public class InterfaceManager : MonoBehaviour
     }
     public void Credits()
     {
-        SceneManager.LoadScene("Credits", LoadSceneMode.Single);
+        //SceneManager.LoadScene("Credits", LoadSceneMode.Single);
+        creditsPanel.SetActive(true);
+        Play.interactable = false;
+        CreditsB.interactable = false;
+        GetOut.interactable = false;
     }
+    public void CloseCredits()
+    {
+        //SceneManager.LoadScene("Credits", LoadSceneMode.Single);
+        creditsPanel.SetActive(false);
+        Play.interactable = true;
+        CreditsB.interactable = true;
+        GetOut.interactable = true;
+    }
+
     public void Cutscene1()
     {
         SceneManager.LoadScene("Cutscene1", LoadSceneMode.Single);

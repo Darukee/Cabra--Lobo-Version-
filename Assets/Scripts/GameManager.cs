@@ -77,7 +77,6 @@ public class GameManager : MonoBehaviour
             Move();
         }
 
-
         if (CheckCollision.moveFarmer)
         {
             FarmerAction();
@@ -144,7 +143,6 @@ public class GameManager : MonoBehaviour
 
         }
     }
-
     void Fases() //Switch case que será utilizado para determinar a fase
     {
         switch (currentLevel)
@@ -247,7 +245,6 @@ public class GameManager : MonoBehaviour
         }
             
     }
-
     void PlusOne() //código longe de otimzado: instancias permanecem na cena
     {
             minusRender.sprite = plus1;
