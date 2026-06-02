@@ -399,7 +399,7 @@ GameObject:
   - component: {fileID: 64933005}
   m_Layer: 0
   m_Name: Circle
-  m_TagString: DeathByFrog
+  m_TagString: DeathByHorse
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -4210,6 +4210,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5c98e13c01ddec4fa074b84ebdac289, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scene1: {fileID: 0}
+  scene2: {fileID: 0}
+  scene3: {fileID: 0}
+  scene4: {fileID: 0}
+  Panel: {fileID: 0}
 --- !u!114 &944740950
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8934,7 +8939,7 @@ GameObject:
   - component: {fileID: 2091864933}
   m_Layer: 0
   m_Name: Horse
-  m_TagString: DeathByHorse
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0

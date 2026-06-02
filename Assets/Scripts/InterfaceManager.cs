@@ -7,15 +7,11 @@ using UnityEngine.UI;
 public class InterfaceManager : MonoBehaviour
 {
     public Sprite scene1, scene2, scene3, scene4;
-    public GameObject Panel, creditsPanel;
+    public GameObject Panel;
     int whichScene;
-    public Button Play, CreditsB, GetOut;
-    private void Start()
+    public void End()
     {
-        creditsPanel.SetActive(false);
-        Play.interactable = true;
-        CreditsB.interactable = true;
-        GetOut.interactable = true;
+        SceneManager.LoadScene("Winner", LoadSceneMode.Single);
     }
     public void Fase1()
     {
@@ -87,22 +83,6 @@ public class InterfaceManager : MonoBehaviour
     {
         SceneManager.LoadScene("Tutorial", LoadSceneMode.Single);
     }
-    public void Credits()
-    {
-        //SceneManager.LoadScene("Credits", LoadSceneMode.Single);
-        creditsPanel.SetActive(true);
-        Play.interactable = false;
-        CreditsB.interactable = false;
-        GetOut.interactable = false;
-    }
-    public void CloseCredits()
-    {
-        //SceneManager.LoadScene("Credits", LoadSceneMode.Single);
-        creditsPanel.SetActive(false);
-        Play.interactable = true;
-        CreditsB.interactable = true;
-        GetOut.interactable = true;
-    }
 
     public void Cutscene1()
     {
@@ -166,5 +146,10 @@ public class InterfaceManager : MonoBehaviour
             whichScene = 0;
             Fase1();
         }
+    }
+
+    public void Sair()
+    {
+        Application.Quit();
     }
 }

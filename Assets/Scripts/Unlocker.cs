@@ -33,29 +33,36 @@ public class Unlocker : MonoBehaviour
             Debug.Log("deveria funcionar");
             b_house2.interactable = true;
         }
+        else b_house2.interactable = false;
         if (house3 == 0)
         {
             b_house3.interactable = true;
         }
+        else b_house3.interactable = false;
         if (house4 == 0)
         {
             b_house4.interactable = true;
         }
+        else b_house4.interactable = false;
         if (house5 == 0)
         {
             b_house5.interactable = true;
         }
+        else b_house5.interactable = false;
         if (house6 == 0)
         {
             b_house6.interactable = true;
         }
+        else b_house6.interactable = false;
         if (house7 == 0)
         {
             b_house7.interactable = true;
         }
+        else b_house7.interactable = false;
         if (house8 == 0)
         {
             b_house8.interactable = true;
         }
+        else b_house8.interactable = false;
     }
 }

@@ -6647,6 +6647,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a5c98e13c01ddec4fa074b84ebdac289, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  scene1: {fileID: 0}
+  scene2: {fileID: 0}
+  scene3: {fileID: 0}
+  scene4: {fileID: 0}
+  Panel: {fileID: 0}
 --- !u!114 &1410156236
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7047,7 +7052,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1410156235}
         m_TargetAssemblyTypeName: InterfaceManager, Assembly-CSharp
-        m_MethodName: Next
+        m_MethodName: End
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

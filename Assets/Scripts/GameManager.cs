@@ -4,8 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-using static UnityEditor.ShaderData;
-
 public class GameManager : MonoBehaviour
 {
     //Game related
@@ -82,13 +80,38 @@ public class GameManager : MonoBehaviour
             FarmerAction();
             CheckCollision.moveFarmer = false;
         }
+
+        DebugMode();
+    }
+
+    public void DebugMode()
+    {
+        if (Input.GetKeyDown(KeyCode.Equals))
+        {
+            Unlocker.house2 = 0;
+            Unlocker.house3 = 0;
+            Unlocker.house4 = 0;
+            Unlocker.house5 = 0;
+            Unlocker.house6 = 0;
+            Unlocker.house7 = 0;
+            Unlocker.house8 = 0;
+        }
+        if (Input.GetKeyDown(KeyCode.Minus))
+        {
+            Unlocker.house2 = 1;
+            Unlocker.house3 = 1;
+            Unlocker.house4 = 1;
+            Unlocker.house5 = 1;
+            Unlocker.house6 = 1;
+            Unlocker.house7 = 1;
+            Unlocker.house8 = 1;
+        }
     }
     public void Reset()
     {
         currentLevel = "Fase" + currentLevelNumber;
         SceneManager.LoadScene("Fase" + currentLevelNumber, LoadSceneMode.Single);
         moveBlock = false;
-
     }
 
     public void GameOver() //todos os tipos de game over diferentes que o jogador pode conseguir, possivelmente virá a ser um switch case
