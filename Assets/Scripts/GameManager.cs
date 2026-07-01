@@ -175,7 +175,7 @@ public class GameManager : MonoBehaviour
                 bloodLustMax = 1;
                 break;
             case "Fase2":
-                numSteps = 15;
+                numSteps = 12;
                 bloodLustMax = 1;
                 farmerSprite = 3;
                 break;
@@ -260,13 +260,15 @@ public class GameManager : MonoBehaviour
     }
     void MinusOne() //código longe de otimzado: instancias permanecem na cena
     {
+        allowMinusOne = false;
         if (!allowMinusOne)
         {
             minusRender.sprite = minus1;
             Instantiate(minus, position, transform.rotation);
             anim.SetTrigger("Play");
         }
-            
+        allowMinusOne = true;
+
     }
     void PlusOne() //código longe de otimzado: instancias permanecem na cena
     {
